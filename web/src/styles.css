@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 7.5rem;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-base leading-relaxed text-ink;
+  }
+
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-brand;
+  }
+
+  /* Native selects follow the app theme on Windows. */
+  select {
+    @apply bg-card text-ink;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-line bg-card shadow-soft;
+  }
+
+  .sr-only-input {
+    @apply absolute h-px w-px overflow-hidden whitespace-nowrap border-0 p-0;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  /* Controls inside the dark sidebar */
+  .dark-field {
+    @apply w-full rounded-lg border border-edge bg-raised px-3 py-2.5 text-sm text-zinc-100;
+  }
+
+  .dark-field:disabled {
+    @apply opacity-50;
+  }
+
+  .btn-brand {
+    @apply inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 font-semibold text-ink transition-colors hover:bg-brand-hover active:bg-brand-hover disabled:cursor-default disabled:bg-edge disabled:text-zinc-400;
+  }
+
+  .btn-ghost-dark {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-edge px-4 py-2 text-sm text-zinc-200 transition-colors hover:border-brand hover:text-white;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}

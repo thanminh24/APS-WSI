@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aps-wsi"
+version = "0.1.0"
+description = "Evidence-based WSI diagnostic precedent retrieval"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24,<3",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "python-multipart>=0.0.9",
+    "torch>=2.6",
+]
+prism2 = [
+    "torch>=2.6",
+    "transformers>=4.45",
+    "accelerate>=0.30",
+    "safetensors>=0.4",
+    "huggingface_hub>=0.23",
+]
+
+[tool.setuptools.packages.find]
+include = ["aps*", "api*"]
+
+[tool.setuptools.package-data]
+aps = ["prompts/*.md"]
+
+[tool.ruff]
+line-length = 80
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["aps", "api", "tests"]
