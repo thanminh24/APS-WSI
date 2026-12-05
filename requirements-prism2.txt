@@ -1,0 +1,7 @@
+# Load the gated paige-ai/Prism2 weights for the Expert Opinion server
+# (python -m aps serve-prism2)
+torch>=2.6
+transformers>=4.45,<5  # tested with 4.51
+accelerate>=0.30
+safetensors>=0.4
+huggingface_hub>=0.23

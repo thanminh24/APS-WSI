@@ -1,0 +1,7 @@
+# Pipeline (python -m aps) and the FastAPI demo backend
+numpy>=1.24,<3
+requests>=2.31
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+torch>=2.6

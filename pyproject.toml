@@ -22,7 +22,7 @@ api = [
 ]
 prism2 = [
     "torch>=2.6",
-    "transformers>=4.45",
+    "transformers>=4.45,<5",
     "accelerate>=0.30",
     "safetensors>=0.4",
     "huggingface_hub>=0.23",
