@@ -42,7 +42,7 @@ aps-wsi/
 With conda:
 
 ```bash
-git clone https://github.com/thanminh24/APS-WSI.git
+# download this repository and unpack it as APS-WSI, then:
 cd APS-WSI
 conda create -n aps python=3.11 -y
 conda activate aps
@@ -53,7 +53,7 @@ pip install -r requirements-prism2.txt     # optional: load PRISM2
 With uv:
 
 ```bash
-git clone https://github.com/thanminh24/APS-WSI.git
+# download this repository and unpack it as APS-WSI, then:
 cd APS-WSI
 uv venv --python 3.11
 source .venv/bin/activate
@@ -67,7 +67,7 @@ Run the commands below from the repository folder. Copy `.env.example` to
 ## Dataset
 
 The data is on the Hugging Face Hub at
-[`thanminh01/thesis-data`](https://huggingface.co/datasets/thanminh01/thesis-data)
+[`johnseenun/aps-wsi-data`](https://huggingface.co/datasets/johnseenun/aps-wsi-data)
 (folder `v4.4/`): the four benchmark views `bracs`, `ebr-coarse30`, `ai4skin`
 and `ubc-ocean`, each with precomputed TITAN, PRISM and PRISM2 slide embeddings
 and PRISM2 slide latents, plus the knowledge base in `v4.4/knowledge/`. No WSI
@@ -79,7 +79,7 @@ Download everything (5.1 GiB):
 
 ```bash
 pip install -U "huggingface_hub[cli]"
-hf download thanminh01/thesis-data --repo-type dataset \
+hf download johnseenun/aps-wsi-data --repo-type dataset \
   --include "v4.4/*" --local-dir data-release
 export APS_DATA_ROOT="$PWD/data-release/v4.4"
 ```
@@ -87,7 +87,7 @@ export APS_DATA_ROOT="$PWD/data-release/v4.4"
 Download the knowledge base and one view only (for example BRACS):
 
 ```bash
-hf download thanminh01/thesis-data --repo-type dataset \
+hf download johnseenun/aps-wsi-data --repo-type dataset \
   --include "v4.4/knowledge/*" "v4.4/bracs/*" --local-dir data-release
 ```
 
